@@ -2,6 +2,10 @@
   "name": "n8n-nodes-blueveta-upright",
   "version": "0.1.4",
   "description": "n8n community node for BlueVetaUpright — detect and fix sideways/upside-down product photos inside an n8n workflow.",
+  "author": {
+    "name": "blueveta-upright",
+    "email": "Office@Blueveta.com"
+  },
   "license": "MIT",
   "homepage": "https://blueveta.com/upright",
   "repository": {
@@ -33,12 +37,16 @@
   ],
   "scripts": {
     "build": "tsc && node -e \"require('fs').copyFileSync('nodes/BlueVetaUpright/upright.svg','dist/nodes/BlueVetaUpright/upright.svg')\"",
-    "test": "node --test src/detectCore.test.mjs"
+    "test": "node --test src/detectCore.test.mjs",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
   },
   "devDependencies": {
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "@n8n/node-cli": "^1.7.4"
   }
 }
