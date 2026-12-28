@@ -1,4 +1,10 @@
-import type { ICredentialType, Icon, INodeProperties } from 'n8n-workflow'
+import type {
+	IAuthenticateGeneric,
+	ICredentialTestRequest,
+	ICredentialType,
+	Icon,
+	INodeProperties,
+} from 'n8n-workflow'
 
 // BYOK: the n8n user's OWN BlueVetaUpright API key (bvu_live_... / bvu_test_...),
 // same auth header the direct REST API and the MCP server both already use.
@@ -18,12 +24,25 @@ export class BlueVetaUprightApi implements ICredentialType {
 			description: 'Your BlueVetaUpright API key from blueveta.com/upright (starts with bvu_live_ or bvu_test_)',
 		},
 	]
-	// Real, honest gap (2026-12-28): no free, zero-cost, Bearer-authed endpoint exists on
-	// the live API to verify a key without spending a real credit -- /detect always
-	// charges before running, and every other Bearer-authed route also costs. Not wiring
-	// a `test` here rather than pointing it at an endpoint that would wrongly report a
-	// VALID key as failed (n8n's credential test treats a non-2xx response as failure,
-	// and the cheapest real check -- an empty-body /detect call -- returns 400 for a
-	// valid key). Needs a real product decision (a dedicated free validation endpoint)
-	// before this can be added correctly -- flagged, not guessed around.
+	authenticate: IAuthenticateGeneric = {
+		type: 'generic',
+		properties: {
+			headers: {
+				Authorization: '=Bearer {{$credentials.apiKey}}',
+			},
+		},
+	}
+
+	// 2026-12-28, Max's relayed yes: a dedicated free /api/upright/check-key endpoint
+	// (functions/api/upright/check-key.js) -- authenticated, 200 only for a genuinely
+	// valid key, never charges, same rate limiter /detect.js uses. Real, deliberate
+	// choice NOT to point this at /detect itself: an empty-body /detect call returns
+	// 400 even for a fully valid key (n8n's credential test treats any non-2xx as
+	// failure), which would make a correct key look broken.
+	test: ICredentialTestRequest = {
+		request: {
+			baseURL: 'https://blueveta.com',
+			url: '/api/upright/check-key',
+		},
+	}
 }
