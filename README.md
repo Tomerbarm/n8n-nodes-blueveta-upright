@@ -32,3 +32,8 @@ Then add it to n8n's `N8N_CUSTOM_EXTENSIONS` or install via the n8n UI's Communi
 npm test     # runs the real, dependency-free core-logic tests (no n8n install needed)
 npm run build  # compiles the TypeScript node/credential files (needs n8n-workflow as a peer dep)
 ```
+
+
+## Zapier beta — looking for 3 real testers
+
+Already using this via n8n or our MCP server? We've built a working [Zapier integration](https://community.zapier.com/show-tell-5/looking-for-beta-testers-bluevetaupright-photo-rotation-detection-api-54054) and need 3 real users to run a live Zap before Zapier will review it for their public App Directory. Reply in that thread if you'd like to try it.
